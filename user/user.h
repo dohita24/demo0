@@ -1,5 +1,5 @@
 #define SBRK_ERROR ((char *)-1)
-
+#include "kernel/msg.h"
 struct stat;
 
 // system calls
@@ -47,3 +47,20 @@ void printf(const char*, ...) __attribute__ ((format (printf, 1, 2)));
 // umalloc.c
 void* malloc(uint);
 void free(void*);
+
+int hello(void);
+
+int msgget(int key);
+
+int msgsnd(int qid,
+           int type,
+           char *data);
+
+int msgrcv(int qid,
+           int type,
+           char *buffer);
+
+
+int sleep(int);
+
+int msgctl(int qid, int cmd);

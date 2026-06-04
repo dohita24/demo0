@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "msgqueue.h"
 
 uint64
 sys_exit(void)
@@ -106,4 +107,44 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+uint64
+sys_hello(void)
+{
+  struct proc *p = myproc();
+  printf("kernel: hello() được gọi bởi pid %d (đang chạy trong kernel)\n", p->pid);
+  return 0;
+}
+
+uint64
+sys_sleep(void)
+{
+    int n;
+    uint ticks0;
+
+    argint(0, &n);
+
+    acquire(&tickslock);
+    ticks0 = ticks;
+
+    while(ticks - ticks0 < n){
+        sleep(&ticks, &tickslock);
+    }
+
+    release(&tickslock);
+
+    return 0;
+}
+
+uint64
+sys_msgctl(void)
+{
+    int qid;
+    int cmd;
+
+    argint(0, &qid);
+    argint(1, &cmd);
+
+    return mq_ctl(qid, cmd);
 }

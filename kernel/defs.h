@@ -9,6 +9,7 @@ struct sleeplock;
 struct stat;
 struct superblock;
 
+int mq_get(int key);
 // bio.c
 void            binit(void);
 struct buf*     bread(uint, uint);
@@ -181,5 +182,12 @@ void            virtio_disk_init(void);
 void            virtio_disk_rw(struct buf *, int);
 void            virtio_disk_intr(void);
 
+// msgqueue
+struct message;
+
+void mqinit(void);
+int mq_get(int key);
+int mq_send(int qid, struct message *msg);
+int mq_recv(int qid, int type, struct message *msg);
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
